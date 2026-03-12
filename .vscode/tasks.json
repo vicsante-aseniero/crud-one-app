@@ -1,0 +1,192 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build identity-api",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/Services/Identity/Identity.Api/Identity.Api.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build identity-grpc",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/Services/Identity/Identity.Grpc/Identity.Grpc.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build contract-api",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/Services/Contract/Contract.Api/Contract.Api.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build contract-grpc",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/Services/Contract/Contract.Grpc/Contract.Grpc.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build gateway-yarp",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/ApiGateways/Gateway.Yarp/Gateway.Yarp.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build gateway-ocelot",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/src/ApiGateways/Gateway.Ocelot/Gateway.Ocelot.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "build all",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "build",
+        "${workspaceFolder}/crud-app.sln",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary"
+      ],
+      "problemMatcher": "$msCompile",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "build ui",
+      "type": "npm",
+      "script": "build",
+      "path": "ui",
+      "problemMatcher": ["$tsc"],
+      "group": "build"
+    },
+    {
+      "label": "serve ui",
+      "type": "npm",
+      "script": "start",
+      "path": "ui",
+      "isBackground": true,
+      "problemMatcher": {
+        "owner": "typescript",
+        "pattern": "$tsc",
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": {
+            "regexp": "(Compiling|Generating browser application bundles)..."
+          },
+          "endsPattern": {
+            "regexp": "Application bundle generation complete\\."
+          }
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "group": "watch"
+      }
+    },
+    {
+      "label": "watch identity-api",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "watch", "run",
+        "--project",
+        "${workspaceFolder}/src/Services/Identity/Identity.Api/Identity.Api.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "isBackground": true,
+      "presentation": { "group": "watch" }
+    },
+    {
+      "label": "watch contract-api",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "watch", "run",
+        "--project",
+        "${workspaceFolder}/src/Services/Contract/Contract.Api/Contract.Api.csproj"
+      ],
+      "problemMatcher": "$msCompile",
+      "isBackground": true,
+      "presentation": { "group": "watch" }
+    },
+    {
+      "label": "test all",
+      "command": "dotnet",
+      "type": "process",
+      "args": ["test", "${workspaceFolder}/crud-app.sln"],
+      "group": {
+        "kind": "test",
+        "isDefault": true
+      },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test identity",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "test",
+        "${workspaceFolder}/tests/Identity.UnitTests/Identity.UnitTests.csproj"
+      ],
+      "group": "test",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test contract",
+      "command": "dotnet",
+      "type": "process",
+      "args": [
+        "test",
+        "${workspaceFolder}/tests/Contract.UnitTests/Contract.UnitTests.csproj"
+      ],
+      "group": "test",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "test ui",
+      "type": "npm",
+      "script": "test",
+      "path": "ui",
+      "group": "test",
+      "problemMatcher": ["$tsc"]
+    }
+  ]
+}

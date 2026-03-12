@@ -1,0 +1,167 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/dotnet-mssql
+{
+	"name": ".NET (C#), Node.js (TypeScript) & MS SQL",
+	"dockerComposeFile": "docker-compose.yml",
+	"service": "app",
+	"workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+	// Features to add to the dev container. More info: https://containers.dev/features.
+	"features": {
+		// CRITICAL: Uses Docker-in-Docker so Aspire can orchestrate its own containers
+		"ghcr.io/devcontainers/features/docker-in-docker:2": {
+		"version": "latest",
+		"enableNonRootDocker": "true",
+		"moby": "true"
+		},
+		"ghcr.io/devcontainers/features/dotnet:2": {
+			"version": "8.0.415"
+		},
+		"ghcr.io/devcontainers/features/powershell:1": {},
+		"ghcr.io/devcontainers/features/node:1": {
+			"nodeGypDependencies": true,
+			"installYarnUsingApt": true,
+			"version": "lts",
+			"pnpmVersion": "latest",
+			"nvmVersion": "latest"
+		},
+		"ghcr.io/dapr/cli/dapr-cli:0": {
+			"version": "latest"
+		},
+		"ghcr.io/devcontainers-extra/features/protoc:1": {
+			"version": "latest"
+		},
+		"ghcr.io/frntn/devcontainers-features/postman:1": {},
+		"ghcr.io/r3dpoint/devcontainer-features/tailwindcss-standalone-cli:1": {
+			"version": "latest"
+		},
+		"ghcr.io/devcontainers-extra/features/angular-cli:2": {
+			"version": "latest"
+		},
+		"ghcr.io/devcontainers/features/github-cli:1": {},
+		"ghcr.io/schlich/devcontainer-features/cypress:1": {},
+		"ghcr.io/schlich/devcontainer-features/playwright:0": {},
+		"ghcr.io/devcontainers-extra/features/jest:2": {
+			"version": "latest"
+		},
+		"ghcr.io/devcontainers-extra/features/mocha:2": {
+			"version": "latest"
+		},
+		"ghcr.io/devcontainers-extra/features/zsh-plugins:0": {
+			"plugins": "ssh-agent npm",
+			"omzPlugins": "https://github.com/zsh-users/zsh-autosuggestions",
+			"username": "root"
+		}
+	},
+
+	// Configure tool-specific properties.
+	"customizations": {
+		// Configure properties specific to VS Code.
+		"vscode": {
+			// Set *default* container specific settings.json values on container create.
+			"settings": {
+				"mssql.connections": [
+					{
+						"server": "localhost,1433",
+						"database": "",
+						"authenticationType": "SqlLogin",
+						"user": "sa",
+						"password": "jajnav5@",
+						"emptyPasswordInput": false,
+						"savePassword": false,
+						"profileName": "mssql-container"
+					}
+				]
+			},
+
+			// Add the IDs of extensions you want installed when the container is created.
+			"extensions": [
+				"Angular.ng-template",
+				"anthropic.claude-code",
+				"bradlc.vscode-tailwindcss",
+				"christian-kohler.npm-intellisense",
+				"Compulim.vscode-mocha",
+				"cyrilletuzi.angular-schematics",
+				"cweijan.vscode-redis-client",
+				"dbaeumer.vscode-eslint",
+				"docsmsft.docs-yaml",
+				"docker.docker",
+				"EditorConfig.EditorConfig",
+				"esbenp.prettier-vscode",
+				"figma.figma-vscode-extension",
+				"github.vscode-pull-request-github",
+				"github.github-vscode-theme",
+				"github.codespaces",
+				"github.vscode-github-actions",
+				"github.remotehub",
+				"google.geminicodeassist",
+				"humao.rest-client",
+				"kilocode.kilo-code",
+				"ms-azuretools.vscode-containers",
+				"ms-azuretools.vscode-docker",
+				"ms-dotnettools.csdevkit",
+				"ms-dotnettools.csharp",
+				"ms-dotnettools.vscode-dotnet-pack",
+				"ms-dotnettools.vscode-dotnet-runtime",
+				"ms-mssql.mssql",
+				"ms-mssql.data-workspace-vscode",
+				"ms-mssql.sql-bindings-vscode",
+				"ms-mssql.sql-database-projects-vscode",
+				"ms-playwright.playwright",
+				"ms-playwright.playwright-test-for-vscode",
+				"ms-vscode.csharp",
+				"ms-vscode-remote.remote-containers",
+				"ms-vscode-remote.vscode-remote-extensionpack",
+				"ms-vscode-remote.remote-wsl",
+				"ms-vscode.vscode-typescript-next",
+				"ms-windows-ai-studio.windows-ai-studio",
+				"nurlybekovnt.csharpextensions",
+				"Orta.vscode-jest",
+				"PKief.material-icon-theme",
+				"Postman.postman-for-vscode",
+				"SyncfusionInc.Document-Viewer-VSCode-Extensions",
+				"redhat.vscode-yaml",
+				"vitest.explorer",
+				"vitest.vitest",
+				"xabikos.JavaScriptSnippets"
+			]
+		}
+	},
+
+	// Use 'forwardPorts' to make a list of ports inside the container available locally.
+	"forwardPorts": [1433, 4200, 5010, 5011, 5020, 5021, 5100, 5200, 9876],
+	"portsAttributes": {
+		"4200": {
+			"label": "Angular App",
+			"onAutoForward": "ignore"
+		},
+		"5010": {
+			"label": "Identity REST API"
+		},
+		"5011": {
+			"label": "Identity gRPC"
+		},
+		"5020": {
+			"label": "Contract REST API"
+		},
+		"5021": {
+			"label": "Contract gRPC"
+		},
+		"5100": {
+			"label": "Gateway YARP"
+		},
+		"5200": {
+			"label": "Gateway Ocelot"
+		}
+	},
+
+	// Use 'postCreateCommand' to run commands after the container is created.
+	// "postCreateCommand": "dotnet restore",
+	"onCreateCommand": "curl -sSL https://aspire.dev/install.sh | bash",
+
+	// postCreateCommand.sh parameters: $1=Server name $2=SA password, $3=dacpac path, $4=sql script(s) path
+	"postCreateCommand": "bash .devcontainer/postCreateCommand.sh && bash .devcontainer/mssql/postCreateCommand.sh 'sqlserver-dev' 'jajnav5@' './api/bin/Debug/' './.devcontainer/mssql/'",
+
+	// Using non-root user for security. More info: https://aka.ms/dev-containers-non-root.
+	"remoteUser": "root"
+}

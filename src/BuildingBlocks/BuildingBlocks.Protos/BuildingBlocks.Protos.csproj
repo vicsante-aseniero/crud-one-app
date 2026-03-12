@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Grpc.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <Protobuf Include="Protos\identity.proto" GrpcServices="Both" />
+    <Protobuf Include="Protos\contract.proto" GrpcServices="Both" />
+  </ItemGroup>
+</Project>

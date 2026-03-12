@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+option csharp_namespace = "BuildingBlocks.Protos.Contract";
+package contract;
+
+service ContractGrpc {
+    rpc GetAddressesByUserId (GetByUserIdRequest) returns (AddressesResponse);
+    rpc GetPhonesByUserId (GetByUserIdRequest) returns (PhonesResponse);
+    rpc GetUserContactInfo (GetByUserIdRequest) returns (UserContactInfoResponse);
+}
+
+message GetByUserIdRequest {
+    string user_id = 1;
+}
+
+message AddressResponse {
+    string id = 1;
+    string user_id = 2;
+    string street = 3;
+    string city = 4;
+    string state = 5;
+    string zip_code = 6;
+    string country = 7;
+    string type = 8;
+    bool is_primary = 9;
+}
+
+message AddressesResponse {
+    repeated AddressResponse addresses = 1;
+}
+
+message PhoneResponse {
+    string id = 1;
+    string user_id = 2;
+    string number = 3;
+    string country_code = 4;
+    string type = 5;
+    bool is_primary = 6;
+}
+
+message PhonesResponse {
+    repeated PhoneResponse phones = 1;
+}
+
+message UserContactInfoResponse {
+    repeated AddressResponse addresses = 1;
+    repeated PhoneResponse phones = 2;
+}
