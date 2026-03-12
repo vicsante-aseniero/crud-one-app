@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Swashbuckle.AspNetCore" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Contract.Infrastructure\Contract.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks.Authentication\BuildingBlocks.Authentication.csproj" />
+    <!-- Reference Protos for gRPC client to Identity service -->
+    <ProjectReference Include="..\..\..\BuildingBlocks\BuildingBlocks.Protos\BuildingBlocks.Protos.csproj" />
+  </ItemGroup>
+</Project>

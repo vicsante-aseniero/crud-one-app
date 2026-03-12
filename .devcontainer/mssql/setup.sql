@@ -1,0 +1,5 @@
+CREATE DATABASE CrudBlogDb;
+GO
+
+USE CrudBlogDb;
+GO

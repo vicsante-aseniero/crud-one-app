@@ -1,0 +1,160 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "UI: Launch via Chrome",
+      "type": "chrome",
+      "request": "launch",
+      "url": "http://localhost:4200",
+      "webRoot": "${workspaceFolder}/ui",
+      "preLaunchTask": "serve ui"
+    },
+    {
+      "name": "UI: Attach via Chrome",
+      "type": "chrome",
+      "request": "attach",
+      "port": 9222,
+      "webRoot": "${workspaceFolder}/ui"
+    },
+    {
+      "name": "Identity: Launch REST API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build identity-api",
+      "program": "${workspaceFolder}/src/Services/Identity/Identity.Api/bin/Debug/net8.0/Identity.Api.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Services/Identity/Identity.Api",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5010"
+      }
+    },
+    {
+      "name": "Identity: Launch gRPC",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build identity-grpc",
+      "program": "${workspaceFolder}/src/Services/Identity/Identity.Grpc/bin/Debug/net8.0/Identity.Grpc.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Services/Identity/Identity.Grpc",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5011"
+      }
+    },
+    {
+      "name": "Contract: Launch REST API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build contract-api",
+      "program": "${workspaceFolder}/src/Services/Contract/Contract.Api/bin/Debug/net8.0/Contract.Api.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Services/Contract/Contract.Api",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5020"
+      }
+    },
+    {
+      "name": "Contract: Launch gRPC",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build contract-grpc",
+      "program": "${workspaceFolder}/src/Services/Contract/Contract.Grpc/bin/Debug/net8.0/Contract.Grpc.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/Services/Contract/Contract.Grpc",
+      "stopAtEntry": false,
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5021"
+      }
+    },
+    {
+      "name": "Gateway: Launch YARP",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build gateway-yarp",
+      "program": "${workspaceFolder}/src/ApiGateways/Gateway.Yarp/bin/Debug/net8.0/Gateway.Yarp.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/ApiGateways/Gateway.Yarp",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5100"
+      }
+    },
+    {
+      "name": "Gateway: Launch Ocelot",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build gateway-ocelot",
+      "program": "${workspaceFolder}/src/ApiGateways/Gateway.Ocelot/bin/Debug/net8.0/Gateway.Ocelot.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/src/ApiGateways/Gateway.Ocelot",
+      "stopAtEntry": false,
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": "\\bNow listening on:\\s+(https?://\\S+)"
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5200"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "All Services with YARP",
+      "configurations": [
+        "Identity: Launch REST API",
+        "Identity: Launch gRPC",
+        "Contract: Launch REST API",
+        "Contract: Launch gRPC",
+        "Gateway: Launch YARP",
+        "UI: Launch via Chrome"
+      ]
+    },
+    {
+      "name": "All Services with Ocelot",
+      "configurations": [
+        "Identity: Launch REST API",
+        "Identity: Launch gRPC",
+        "Contract: Launch REST API",
+        "Contract: Launch gRPC",
+        "Gateway: Launch Ocelot",
+        "UI: Launch via Chrome"
+      ]
+    },
+    {
+      "name": "Backend Only - REST APIs",
+      "configurations": [
+        "Identity: Launch REST API",
+        "Contract: Launch REST API"
+      ]
+    },
+    {
+      "name": "Backend Only - All Services",
+      "configurations": [
+        "Identity: Launch REST API",
+        "Identity: Launch gRPC",
+        "Contract: Launch REST API",
+        "Contract: Launch gRPC"
+      ]
+    }
+  ]
+}

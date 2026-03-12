@@ -1,0 +1,48 @@
+version: '3.9'
+
+services:
+  app:
+    container_name: crud-blog-app
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    volumes:
+      - ../..:/workspaces:cached
+
+    # Overrides default command so things don't shut down after the process ends.
+    command: sleep infinity
+
+    # Runs app on the same network as the database container, allows "forwardPorts" in devcontainer.json function.
+    networks: 
+      - keycloak-dbs-brokers_backend_network
+
+    # Resource limits for 16GB RAM / i7-1355U workstation
+    # Reserving resources for host OS and other services
+    deploy:
+      resources:
+        limits:
+          cpus: '2'          # 2 logical cores (i7-1355U has 10 threads)
+          memory: 4G         # 4GB of 16GB RAM
+        reservations:
+          memory: 2G         # Minimum 2GB RAM guaranteed
+
+    # Using non-root user for security best practices
+    user: vscode
+
+    # Use "forwardPorts" in **devcontainer.json** to forward an app port locally.
+    # (Adding the "ports" property to this file will not forward from a Codespace.)
+
+networks:
+  keycloak-dbs-brokers_backend_network:
+    external: true
+    name: keycloak-dbs-brokers_backend_network
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: keycloak-dbs-brokers_backend_network
+    enable_ipv6: false
+    ipam:
+      driver: default
+      config:
+        - subnet: 237.84.2.178/16
+          gateway: 237.84.2.178
