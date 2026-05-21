@@ -9,7 +9,7 @@
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	"features": {
 		// CRITICAL: Uses Docker-in-Docker so Aspire can orchestrate its own containers
-		"ghcr.io/devcontainers/features/docker-in-docker:2": {
+		"ghcr.io/devcontainers/features/docker-in-docker:3": {
 		"version": "latest",
 		"enableNonRootDocker": "true",
 		"moby": "true"
